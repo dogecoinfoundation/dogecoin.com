@@ -16,4 +16,13 @@ A lot of wallets also provide a QR code in which the destination wallet’s addr
 
 If receiving Dogecoin, you will need to supply the sender with your Dogecoin wallet address and/or the QR code for your wallet.  
 
+### Recognizing Valid Dogecoin Address Prefixes (Base58Check)
+
+Mainnet Dogecoin addresses use **Base58Check** encoding with an embedded 4-byte double-SHA256 checksum, which catches typos before a transaction is broadcast:
+
+- **`D` addresses (P2PKH)**: Standard single-signature addresses begin with **`D`** (version byte `0x1e` / `30`, typically 34 Base58 characters).
+- **`A` or `9` addresses (P2SH)**: Pay-to-Script-Hash and multisig addresses begin with **`A`** or **`9`** (version byte `0x16` / `22`, 34 Base58 characters).
+
+Because Base58 omits visually ambiguous characters (`0`, `O`, `I`, `l`), verifying both the prefix and the full address—either in your wallet or using an offline/open-source Base58Check validator such as [AllSwap's MIT-licensed address validator](https://allswap.io/tools/address-validator)—helps prevent accidental sends and lookalike address-poisoning errors.
+
 One of the (many) great things about Dogecoin is that the transaction speed is significantly quicker than other cryptocurrencies – so you won't have long to wait until the transfer is confirmed. The fees to transfer are also extremely low in comparison with other cryptocurrencies. So, what are you waiting for? Send someone some Doge!
